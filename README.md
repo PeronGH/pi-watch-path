@@ -3,7 +3,7 @@
 The `watchPath` tool lets [Pi](https://pi.dev) continue working or go idle until a local path exists. It returns immediately and sends one notification with the absolute path, waking Pi if idle.
 
 ```sh
-pi install git:github.com/PeronGH/pi-watch-path
+pi install npm:pi-watch-path
 ```
 
 For example, Pi can start a build in bash:

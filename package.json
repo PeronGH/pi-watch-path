@@ -1,0 +1,29 @@
+{
+  "name": "pi-watch-path",
+  "version": "0.1.0",
+  "description": "Wake Pi when a local path exists, without polling or blocking the current turn.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PeronGH/pi-watch-path.git"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/PeronGH/pi-watch-path/issues"
+  },
+  "homepage": "https://github.com/PeronGH/pi-watch-path#readme",
+  "files": [
+    "extensions/watch-path.ts"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/watch-path.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  }
+}
