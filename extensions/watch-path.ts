@@ -14,7 +14,7 @@ export default function (pi: ExtensionAPI) {
 		name: "watchPath",
 		label: "Watch path",
 		description:
-			"Watch a local path and notify you once it exists. Returns immediately. Relative paths resolve against the working directory.",
+			"Watch a local path and return immediately. Sends a single message when the path exists, immediately if it already exists. The message wakes you even after you end your turn. Relative paths resolve against the working directory.",
 		promptGuidelines: [
 			"For long-running tasks, use tmux to run the command, have it write a completion marker, and use watchPath instead of sleeping or polling in bash.",
 		],
