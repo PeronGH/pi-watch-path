@@ -1,6 +1,6 @@
 {
   "name": "pi-watch-path",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Wake Pi when a local path exists, without polling or blocking the current turn.",
   "repository": {
     "type": "git",
