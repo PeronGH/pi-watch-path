@@ -1,5 +1,6 @@
 import { accessSync, type FSWatcher, lstatSync, watch } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { CACHE_WARMING_MINIMUM_EXPECTED_SAVINGS } from "@earendil-works/pi-ai";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 
@@ -58,6 +59,15 @@ export default function (pi: ExtensionAPI) {
 
 			return result(check(true) ? "Notified." : "Watching.");
 		},
+	});
+
+	pi.on("cache_warming_decision", (event, ctx) => {
+		if (!watchers.size || !ctx.isIdle() || event.action === "warm") return;
+
+		// A watch triggers another turn, so use Pi's active-run continuation probability of 1.
+		if (event.missCost - event.warmCost >= CACHE_WARMING_MINIMUM_EXPECTED_SAVINGS) {
+			return { action: "warm" };
+		}
 	});
 
 	pi.on("session_shutdown", () => {
